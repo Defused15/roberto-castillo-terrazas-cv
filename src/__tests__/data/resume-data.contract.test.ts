@@ -250,6 +250,7 @@ describe('EN/ES parity', () => {
     /^skills\[\d+\]\.category$/,
     /^languages\[\d+\]\.(language|proficiency)$/,
     /^projects\[\d+\]\.description$/,
+    /^projects\[\d+\]\.image\.alt$/,
     /^ui\./,
   ];
   // Translatable, but legitimately identical in both languages: role titles stay

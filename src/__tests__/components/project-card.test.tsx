@@ -33,6 +33,24 @@ describe('ProjectCard', () => {
     expect(link).toHaveAttribute('rel', 'noopener noreferrer');
   });
 
+  it('shows the project screenshot on screen only', () => {
+    const image = {
+      src: '/projects/qa-playground.webp',
+      alt: 'Playwright report',
+    };
+    render(<ProjectCard {...props} image={image} />);
+    const img = screen.getByRole('img', {name: image.alt});
+    expect(img.getAttribute('src')).toContain(encodeURIComponent(image.src));
+    expect(img).toHaveAttribute('width', '960');
+    expect(img).toHaveAttribute('height', '600');
+    expect(img).toHaveClass('print:hidden', 'object-cover');
+  });
+
+  it('renders no image when the project has no screenshot', () => {
+    render(<ProjectCard {...props} />);
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
+  });
+
   it('renders the title as plain text when there is no website', () => {
     render(<ProjectCard {...props} />);
     expect(screen.queryByRole('link')).not.toBeInTheDocument();

@@ -22,6 +22,11 @@ type Project = {
     href: string;
   };
   githubLink?: string;
+  /** A real screenshot of the project (960×600 WebP in public/projects/). */
+  image?: {
+    src: string;
+    alt: string;
+  };
 };
 
 export type ResumeData = {
