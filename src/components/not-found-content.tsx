@@ -1,7 +1,7 @@
 'use client';
 
 import {useEffect} from 'react';
-import {ArrowLeftIcon} from 'lucide-react';
+import {ArrowLeftIcon} from './icons/ui';
 import {buttonVariants} from '@/components/ui/button';
 import {useLanguage} from '@/components/language-provider';
 import {trackWhenReady} from '@/lib/analytics';

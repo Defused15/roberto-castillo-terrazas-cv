@@ -204,7 +204,7 @@ describe.each(LANGS)('ResumeContent [%s]', lang => {
     const row = screen.getByRole('link', {
       name: d.ui.contact.email,
     }).parentElement!;
-    expect(row.querySelectorAll("a[href^='tel:'], .lucide-phone")).toHaveLength(
+    expect(row.querySelectorAll("a[href^='tel:'], .icon-phone")).toHaveLength(
       0,
     );
     d.contact.social.forEach(s => {

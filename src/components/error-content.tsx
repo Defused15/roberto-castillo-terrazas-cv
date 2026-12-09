@@ -1,7 +1,7 @@
 'use client';
 
 import {useEffect} from 'react';
-import {ArrowLeftIcon, RotateCcwIcon} from 'lucide-react';
+import {ArrowLeftIcon, RetryIcon} from './icons/ui';
 import {Button, buttonVariants} from '@/components/ui/button';
 import {useLanguage} from '@/components/language-provider';
 import {track} from '@/lib/analytics';
@@ -46,7 +46,7 @@ export function ErrorContent({
           style={stagger(2)}
         >
           <Button size="lg" className="gap-2" onClick={() => reset()}>
-            <RotateCcwIcon className="size-4" aria-hidden="true" />
+            <RetryIcon className="size-4" aria-hidden="true" />
             {retry}
           </Button>
           {/* Plain <a>: next/link adds ~5 kB gzip to the first load; a full load of a static page is fine here. */}

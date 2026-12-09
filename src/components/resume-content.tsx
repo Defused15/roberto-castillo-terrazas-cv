@@ -6,7 +6,7 @@ import {ProfileAvatar} from '@/components/profile-avatar';
 import {Card, CardHeader, CardContent} from '@/components/ui/card';
 import {Badge} from '@/components/ui/badge';
 import {Section} from '@/components/ui/section';
-import {BadgeCheckIcon, DownloadIcon, GlobeIcon, MailIcon} from 'lucide-react';
+import {CheckIcon, DownloadIcon, MailIcon} from './icons/ui';
 import {buttonVariants} from '@/components/ui/button';
 import {ProjectCard} from '@/components/project-card';
 import {QualityBadge} from '@/components/quality-badge';
@@ -118,12 +118,6 @@ export function ResumeView({
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      {
-                        // Stryker disable next-line all: decorative icon on the primary location
-                        index === 0 ? (
-                          <GlobeIcon className="size-3" aria-hidden="true" />
-                        ) : null
-                      }
                       {location.name}
                     </a>
                   </React.Fragment>
@@ -366,10 +360,7 @@ export function ResumeView({
                       </a>
                       {cert.verified ? (
                         <span className="inline-flex items-center gap-0.5 text-xs text-muted-foreground">
-                          <BadgeCheckIcon
-                            className="size-3"
-                            aria-hidden="true"
-                          />
+                          <CheckIcon className="size-3" aria-hidden="true" />
                           {data.ui.verified}
                         </span>
                       ) : null}
@@ -428,6 +419,7 @@ export function ResumeView({
                     linkLabel={project.link?.label}
                     githubLink={project.githubLink}
                     githubLabel={data.ui.githubRepo}
+                    image={project.image}
                     footer={
                       project.githubLink && quality?.[project.githubLink] ? (
                         <QualityBadge

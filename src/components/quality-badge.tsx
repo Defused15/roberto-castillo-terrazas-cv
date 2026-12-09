@@ -1,4 +1,4 @@
-import {CheckCircle2Icon} from 'lucide-react';
+import {CheckIcon} from './icons/ui';
 import type {Lang} from '@/data/resume-data';
 import {TEST_HUB_URL, type TestHubStats} from '@/lib/test-hub';
 
@@ -27,10 +27,7 @@ export function QualityBadge({stats, lang}: {stats: TestHubStats; lang: Lang}) {
       rel="noopener noreferrer"
       className="mt-2 inline-flex flex-wrap items-center gap-x-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground hover:underline print:hidden"
     >
-      <CheckCircle2Icon
-        className="size-3.5 text-foreground"
-        aria-hidden="true"
-      />
+      <CheckIcon className="size-3.5 text-foreground" aria-hidden="true" />
       <span className="whitespace-nowrap font-medium text-foreground">
         {t.passing(stats.passed)}
       </span>

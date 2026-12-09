@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import {ArrowLeftIcon} from 'lucide-react';
+import {ArrowLeftIcon} from './icons/ui';
 import {Section} from '@/components/ui/section';
 import {useLanguage} from '@/components/language-provider';
 

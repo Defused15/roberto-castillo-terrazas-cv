@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import {MonitorIcon, MoonIcon, SunIcon} from 'lucide-react';
+import {MonitorIcon, MoonIcon, SunIcon} from './icons/ui';
 import {useTheme} from 'next-themes';
 import {useLanguage} from '@/components/language-provider';
 import {track} from '@/lib/analytics';

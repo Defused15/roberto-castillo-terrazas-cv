@@ -2,7 +2,7 @@
 
 import React from 'react';
 import {flushSync} from 'react-dom';
-import {PhoneIcon} from 'lucide-react';
+import {PhoneIcon} from './icons/ui';
 import {CopyText} from '@/components/copy-text';
 import {decodePhone, type EncodedPhone} from '@/lib/decode-phone';
 import {formatPhone, phoneCountry} from '@/lib/format-phone';

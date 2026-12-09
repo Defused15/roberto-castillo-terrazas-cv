@@ -1,6 +1,6 @@
 'use client';
 
-import {Printer} from 'lucide-react';
+import {PrintIcon} from './icons/ui';
 import {Button} from '@/components/ui/button';
 import {useLanguage} from '@/components/language-provider';
 import {track} from '@/lib/analytics';
@@ -19,7 +19,7 @@ export function PrintButton() {
         window.print();
       }}
     >
-      <Printer className="size-4" aria-hidden="true" />
+      <PrintIcon className="size-4" aria-hidden="true" />
     </Button>
   );
 }
