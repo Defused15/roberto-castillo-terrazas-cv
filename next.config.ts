@@ -28,7 +28,9 @@ const contentSecurityPolicy = [
   `base-uri 'self'`,
   `form-action 'self'`,
   `frame-ancestors 'none'`,
-  `upgrade-insecure-requests`,
+  // Production only: Safari applies it to http://localhost too and then fetches every
+  // dev asset over https, so the page renders without CSS or JS.
+  ...(isDev ? [] : [`upgrade-insecure-requests`]),
 ].join('; ');
 
 // HSTS is not set here: Vercel already sends Strict-Transport-Security for the domain.
@@ -47,6 +49,9 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   // Do not advertise the framework in an X-Powered-By header.
   poweredByHeader: false,
+  // Dev only: let http://127.0.0.1 load the dev server's scripts and HMR, so the site
+  // can be checked in Safari without going through localhost.
+  allowedDevOrigins: ['127.0.0.1'],
   agentRules: false,
   // Global CSS (~20 kB raw) goes inline in each static HTML page instead of a
   // render-blocking stylesheet request: mobile Lighthouse FCP 0.9 s -> 0.75 s.
