@@ -1,4 +1,5 @@
 import type React from 'react';
+import Image from 'next/image';
 import {
   Card,
   CardHeader,
@@ -20,6 +21,8 @@ interface Props {
   githubLabel?: string;
   /** Extra line under the description, e.g. the live test badge. */
   footer?: React.ReactNode;
+  /** A real screenshot of the project; screen only, the printed CV stays text. */
+  image?: {src: string; alt: string};
 }
 
 function getCleanLink(link: string) {
@@ -35,11 +38,22 @@ export function ProjectCard({
   githubLink,
   githubLabel = 'GitHub repo',
   footer,
+  image,
 }: Props) {
   const printedLink = linkLabel || (link && getCleanLink(link));
 
   return (
     <Card className="flex flex-col overflow-hidden border border-muted p-3">
+      {image ? (
+        <Image
+          src={image.src}
+          alt={image.alt}
+          width={960}
+          height={600}
+          sizes="(min-width: 768px) 360px, 100vw"
+          className="mb-3 aspect-[16/10] w-full rounded-sm border object-cover object-top print:hidden"
+        />
+      ) : null}
       <CardHeader>
         <div className="space-y-1">
           <CardTitle>
@@ -63,7 +77,7 @@ export function ProjectCard({
                   onClick={() => track('project_repo', {project: title})}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-normal text-muted-foreground transition-colors hover:text-foreground hover:underline"
+                  className="inline-flex items-center gap-1 font-sans text-xs font-normal text-muted-foreground transition-colors hover:text-foreground hover:underline"
                 >
                   <GitHubIcon className="size-3" />
                   <span>{githubLabel}</span>

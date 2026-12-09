@@ -428,6 +428,7 @@ export function ResumeView({
                     linkLabel={project.link?.label}
                     githubLink={project.githubLink}
                     githubLabel={data.ui.githubRepo}
+                    image={project.image}
                     footer={
                       project.githubLink && quality?.[project.githubLink] ? (
                         <QualityBadge

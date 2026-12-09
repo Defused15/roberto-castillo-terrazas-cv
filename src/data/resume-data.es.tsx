@@ -101,21 +101,37 @@ export const RESUME_DATA_ES: ResumeData = {
   projects: [
     {
       ...EN.projects[0],
+      image: {
+        ...EN.projects[0].image!,
+        alt: 'Dashboard de QA Hub: tasa de éxito e historial de ejecuciones de CI de tres proyectos de pruebas',
+      },
       description:
         'Dashboard que consolida resultados de pruebas: recopila reportes JSON de varios repositorios de proyectos de QA mediante la API de GitHub y se reconstruye en vivo con cada push. Compatible con los reporters de Playwright y Jest.',
     },
     {
       ...EN.projects[1],
+      image: {
+        ...EN.projects[1].image!,
+        alt: 'Reporte de Playwright de QA Playground: 972 pruebas superadas en Chromium, Firefox y WebKit',
+      },
       description:
         'Suite de automatización de pruebas con Playwright para las mini aplicaciones web de QA Playground, creada para demostrar habilidades de automatización de pruebas, con un pipeline de CI/CD en GitHub Actions y un dashboard de pruebas publicado.',
     },
     {
       ...EN.projects[2],
+      image: {
+        ...EN.projects[2].image!,
+        alt: 'Reporte de Newman de la API de Restful Booker: 34 peticiones y 106 aserciones superadas',
+      },
       description:
         'Colección de Postman para la API de Restful Booker que cubre escenarios de happy path, negativos, de edge cases, de seguridad y de rendimiento. Automatizada con Newman y GitHub Actions, con reportes HTML publicados en GitHub Pages.',
     },
     {
       ...EN.projects[3],
+      image: {
+        ...EN.projects[3].image!,
+        alt: 'Reporte de Jest de este CV: 482 pruebas unitarias superadas',
+      },
       description:
         'Aplicación web de CV personal, creada a partir de un fork de una plantilla open source y ampliada con soporte para modo oscuro y una suite de pruebas unitarias. Incluye más de 430 pruebas unitarias en las versiones EN y ES, validadas con mutation testing mediante Stryker Mutator.',
     },

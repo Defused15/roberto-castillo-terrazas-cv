@@ -1,7 +1,7 @@
 import type {Metadata, Viewport} from 'next';
 import {siteMetadata, siteViewport} from './site-config';
 import {Analytics} from '@vercel/analytics/react';
-import {Inter} from 'next/font/google';
+import {Fraunces, Inter} from 'next/font/google';
 import {ThemeProvider} from '@/components/theme-provider';
 import {LanguageProvider} from '@/components/language-provider';
 import {AnalyticsProvider} from '@/components/analytics-provider';
@@ -19,15 +19,28 @@ export const viewport: Viewport = siteViewport;
  */
 const onVercel = process.env.VERCEL === '1';
 
-// If loading a variable font, you don't need to specify the font weight
+// Fraunces (a serif with character) for headings, Inter only for running text.
+// Both are variable fonts exposed as CSS variables; tailwind.config.js maps them to
+// font-display and font-sans.
 const inter = Inter({
   subsets: ['latin'],
   display: 'swap',
+  variable: '--font-sans',
+});
+
+const fraunces = Fraunces({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-display',
 });
 
 export default function RootLayout({children}: {children: React.ReactNode}) {
   return (
-    <html lang="en" className={inter.className} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${inter.variable} ${fraunces.variable} font-sans`}
+      suppressHydrationWarning
+    >
       <body className="bg-background">
         <ThemeProvider
           attribute="class"

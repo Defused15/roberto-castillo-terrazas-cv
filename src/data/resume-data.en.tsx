@@ -329,6 +329,10 @@ export const RESUME_DATA_EN: ResumeData = {
         href: 'https://qa.rcastillo.dev',
       },
       githubLink: 'https://github.com/Defused15/test-hub',
+      image: {
+        src: '/projects/qa-test-hub.webp',
+        alt: 'QA Hub dashboard: pass rate and CI run history for three test projects',
+      },
     },
     {
       title: 'QA Playground Test Automation',
@@ -340,6 +344,10 @@ export const RESUME_DATA_EN: ResumeData = {
         href: 'https://defused15.github.io/QA-Playground-Tests/',
       },
       githubLink: 'https://github.com/Defused15/QA-Playground-Tests',
+      image: {
+        src: '/projects/qa-playground.webp',
+        alt: 'Playwright report for QA Playground: 972 tests passed in Chromium, Firefox and WebKit',
+      },
     },
     {
       title: 'Restful Booker API Testing',
@@ -351,6 +359,10 @@ export const RESUME_DATA_EN: ResumeData = {
         href: 'https://defused15.github.io/restful-booker-api-testing/',
       },
       githubLink: 'https://github.com/Defused15/restful-booker-api-testing',
+      image: {
+        src: '/projects/restful-booker.webp',
+        alt: 'Newman report for the Restful Booker API: 34 requests and 106 assertions passed',
+      },
     },
     {
       title: 'Minimalist CV',
@@ -369,6 +381,10 @@ export const RESUME_DATA_EN: ResumeData = {
         href: 'https://rcastillo.dev',
       },
       githubLink: 'https://github.com/Defused15/roberto-castillo-terrazas-cv',
+      image: {
+        src: '/projects/cv-tests.webp',
+        alt: 'Jest test report for this CV: 482 unit tests passed',
+      },
     },
   ],
   ui: {
